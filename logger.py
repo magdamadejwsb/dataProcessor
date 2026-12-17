@@ -1,9 +1,10 @@
-import logging
 from pathlib import Path
+import logging
+from logging.handlers import RotatingFileHandler
+
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parent
 KATALOG_LOGOW = KATALOG_PROJEKTU / "logs"
-
 
 def konfiguruj_logger():
     """Konfiguracja głównego loggera aplikacji"""
@@ -13,8 +14,17 @@ def konfiguruj_logger():
     konsola = logging.StreamHandler()
     konsola.setLevel(logging.INFO)
 
-    plik = logging.FileHandler(
-        KATALOG_LOGOW / "app.log", encoding="utf-8"
+    # plik = logging.FileHandler(KATALOG_LOGOW / "app.log", encoding="utf-8")
+    plik = RotatingFileHandler(
+        KATALOG_LOGOW / "app.log",
+
+        # rozmiar uruchamiający roptację (w bajtach)
+        maxBytes=1024 * 1024,
+
+        # maksymalna liczba plików archiwalnych
+        backupCount=3,
+
+        encoding="utf-8"
     )
     plik.setLevel(logging.DEBUG)
 
