@@ -3,10 +3,14 @@
 from datetime import date
 from decimal import Decimal, InvalidOperation
 import re
+import logging
 
 import pandas as pd
 
 from loader import WYMAGANE_KOLUMNY
+
+
+logger = logging.getLogger(__name__)
 
 
 def _dodatnia_liczba_calkowita(wartosc: str) -> int | None:
@@ -60,6 +64,9 @@ def sprawdz_dane(dane: pd.DataFrame) -> dict:
     Raises:
         ValueError: Jeśli wejściowa ramka nie zawiera wymaganych kolumn.
     """
+
+    logger.info("Rozpoczęto walidację danych")
+
     brakujace = set(WYMAGANE_KOLUMNY) - set(dane.columns)
     if brakujace:
         raise ValueError(f"Brak wymaganych kolumn: {', '.join(sorted(brakujace))}")
@@ -117,6 +124,18 @@ def sprawdz_dane(dane: pd.DataFrame) -> dict:
                 "ilosc": ilosc,
                 "cena_jednostkowa": cena,
             })
+
+    logger.info(
+        "Zakończono walidację. Poprawne %d, odrzucone %d",
+        len(poprawne),
+        len(odrzucone)
+    )    
+
+    if len(odrzucone) > 0:
+        logger.warning(
+            "Wykryto %d niepoprawnych rekordów",
+            len(odrzucone)
+        )
 
     return dict(
         poprawne=pd.DataFrame(poprawne, columns=WYMAGANE_KOLUMNY),
