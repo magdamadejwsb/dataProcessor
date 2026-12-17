@@ -77,7 +77,15 @@ def wczytaj_w_menu(stan: dict) -> None:
         sciezka = wybierz_plik()
         if sciezka is None:
             return
+        # rozpoczęcie pomiaru
+        start = time.perf_counter() 
+        # wykonanie właściwej operacji
         dane = wczytaj_dane(sciezka)
+        # obliczanie czasu wykonania
+        czas = time.perf_counter() - start
+        # zapisanie wyniku pomiaru
+        logger.info("Czas wczytywania: %.4f s", czas)
+
     except BladWczytywania as blad:
         print(f"Błąd wczytywania: {blad}")
         return
@@ -115,9 +123,15 @@ def wykonaj_walidacje(stan: dict) -> None:
     poczatek = time.perf_counter()
     wynik = sprawdz_dane(stan['dane'])
     stan['czas_walidacji'] = time.perf_counter() - poczatek
+
+    logger.info("Czas walidacji: %.4f s", stan['czas_walidacji'])
+
     stan['walidacja'] = wynik
     stan['raport'] = None
     stan['czas_analizy'] = None
+
+    # logger.info("Czas analizy: %.4f", stan['czas_analizy'])
+
     print(f"\nSprawdzono: {wynik['liczba_wszystkich']}")
     print(f"Poprawne: {len(wynik['poprawne'])}")
     print(f"Odrzucone: {len(wynik['odrzucone'])}")
