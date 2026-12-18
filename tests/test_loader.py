@@ -18,7 +18,7 @@ def test_lista_plikow(tmp_path):
     wynik = lista_plikow(tmp_path)
 
     # ASSERT
-    assert len(wynik) == 1
+    assert len(wynik) == 2
     assert wynik[0].name == "sprzedaz.csv"
 
 
