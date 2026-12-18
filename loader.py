@@ -8,12 +8,18 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
+
 class BladWczytywania(ValueError):
     """Oznacza problem z odczytem lub strukturą pliku CSV."""
 
 
 WYMAGANE_KOLUMNY = (
-    "id_transakcji", "data", "produkt", "kategoria", "ilosc", "cena_jednostkowa"
+    "id_transakcji",
+    "data",
+    "produkt",
+    "kategoria",
+    "ilosc",
+    "cena_jednostkowa",
 )
 
 
@@ -33,14 +39,19 @@ def lista_plikow(katalog: Path) -> list[Path]:
         if not katalog.is_dir():
             raise BladWczytywania(f"Katalog danych nie istnieje: {katalog}")
         return sorted(
-            (sciezka for sciezka in katalog.iterdir()
-             if sciezka.is_file() and sciezka.suffix.lower() == ".csv"),
+            (
+                sciezka
+                for sciezka in katalog.iterdir()
+                if sciezka.is_file() and sciezka.suffix.lower() == ".csv"
+            ),
             key=lambda sciezka: sciezka.name.casefold(),
         )
     except OSError as blad:
         raise BladWczytywania(f"Nie można odczytać katalogu danych: {blad}") from blad
 
+
 # print(lista_plikow.__doc__)
+
 
 def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
     """Wczytuje plik CSV bez przedwczesnego konwertowania danych.
@@ -71,10 +82,20 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
         if len(naglowek) != len(set(naglowek)):
             raise BladWczytywania("Nagłówek zawiera powtarzające się nazwy kolumn.")
         dane = pd.read_csv(
-            sciezka, dtype=str, keep_default_na=False, encoding="utf-8-sig",
-            sep=",", on_bad_lines="error", index_col=False,
+            sciezka,
+            dtype=str,
+            keep_default_na=False,
+            encoding="utf-8-sig",
+            sep=",",
+            on_bad_lines="error",
+            index_col=False,
         )
-    except (OSError, UnicodeError, pd.errors.ParserError, pd.errors.EmptyDataError) as blad:
+    except (
+        OSError,
+        UnicodeError,
+        pd.errors.ParserError,
+        pd.errors.EmptyDataError,
+    ) as blad:
         logger.exception("Nie udało się wczytać pliku: %s", sciezka.name)
         raise BladWczytywania(f"Nie można wczytać pliku CSV: {blad}") from blad
     except ValueError as blad:
@@ -100,5 +121,5 @@ def wczytaj_dane(sciezka: Path) -> pd.DataFrame:
     # %d - liczba całkowita
     # %f - liczba zmiennoprzecinkowa
     # %.4f - liczba zmiennoprzecinkowa z czterema miejscami po przecinku
-    
+
     return dane.loc[:, list(WYMAGANE_KOLUMNY)].copy()

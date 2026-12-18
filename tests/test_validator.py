@@ -5,14 +5,7 @@ import pytest
 from validator import _dodatnia_liczba_calkowita, _poprawna_cena, sprawdz_dane
 
 
-@pytest.mark.parametrize(
-    "wartosc, oczekiwany",
-    [
-        ("1", 1),
-        ("0", None),
-        ("-1", None)
-    ]
-)
+@pytest.mark.parametrize("wartosc, oczekiwany", [("1", 1), ("0", None), ("-1", None)])
 def test_dodatnia_liczba_calkowita(wartosc, oczekiwany):
     # funkcja zostanie uruchomiona osobno dla każdej pary
     wynik = _dodatnia_liczba_calkowita(wartosc)
@@ -32,10 +25,9 @@ def test_dodatnia_liczba_calkowita(wartosc, oczekiwany):
         ("99.99", Decimal("99.99")),
         ("999999.99", Decimal("999999.99")),
         ("001.50", Decimal("1.50")),
-
         ("0", None),
-        ("-0.01", None)
-    ]
+        ("-0.01", None),
+    ],
 )
 def test_poprawna_cena(wartosc, oczekiwany):
 
@@ -68,14 +60,7 @@ def test_sprawdz_dane_wszytskie_poprawne(dane_sprzedazowe):
 
 # testowanie dat i wartości brzegowych
 @pytest.mark.parametrize(
-    "tekst_daty",
-    [
-        "2024-02-29",
-        "2026-01-01",
-        "2026-12-31",
-        "0001-01-01",
-        "9999-12-31"
-    ]
+    "tekst_daty", ["2024-02-29", "2026-01-01", "2026-12-31", "0001-01-01", "9999-12-31"]
 )
 def test_sprawdz_dane_poprawne_daty(poprawne_dane, tekst_daty):
     poprawne_dane.loc[0, "data"] = tekst_daty

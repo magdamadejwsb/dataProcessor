@@ -3,16 +3,15 @@ import pytest
 
 from loader import BladWczytywania, lista_plikow, wczytaj_dane
 
-NAGLOWEK = (
-    "id_transakcji,data,produkt,kategoria,ilosc,cena_jednostkowa\n"
-)
+NAGLOWEK = "id_transakcji,data,produkt,kategoria,ilosc,cena_jednostkowa\n"
 REKORD = "1,2026-01-15,Mysz,Elektronika,2,49.99\n"
 
 
 # testy funkcji lista_plikow()
 
+
 def test_lista_plikow(tmp_path):
-    # ARRANGE 
+    # ARRANGE
     (tmp_path / "sprzedaz.csv").touch()
 
     # ACT
@@ -31,9 +30,9 @@ def test_lista_plikow_pusty_katalog(tmp_path):
 
 
 def test_lista_plikow_sortowanie(tmp_path):
-    (tmp_path / "z.csv").touch()   
-    (tmp_path / "b.csv").touch()   
-    (tmp_path / "a.csv").touch()   
+    (tmp_path / "z.csv").touch()
+    (tmp_path / "b.csv").touch()
+    (tmp_path / "a.csv").touch()
 
     wynik = lista_plikow(tmp_path)
 
@@ -41,9 +40,9 @@ def test_lista_plikow_sortowanie(tmp_path):
 
 
 def test_lista_plikow_filtrowanie(tmp_path):
-    (tmp_path / "dane.csv").touch()  
-    (tmp_path / "dane.txt").touch()  
-    (tmp_path / "dane.xlsx").touch()  
+    (tmp_path / "dane.csv").touch()
+    (tmp_path / "dane.txt").touch()
+    (tmp_path / "dane.xlsx").touch()
 
     wynik = lista_plikow(tmp_path)
 
@@ -51,16 +50,15 @@ def test_lista_plikow_filtrowanie(tmp_path):
 
 
 def test_lista_plikow_nieistniejacy_katalog(tmp_path):
-    with pytest.raises(
-        BladWczytywania,
-        match="Katalog danych nie istnieje"
-    ):
-        lista_plikow(tmp_path / "brak")    
+    with pytest.raises(BladWczytywania, match="Katalog danych nie istnieje"):
+        lista_plikow(tmp_path / "brak")
+
 
 # Błąd odczytu pliku (PermissionError)
-# Duże litery w rozszerzeniu pliku      
+# Duże litery w rozszerzeniu pliku
 
 # testy funkcji wczytaj_dane()
+
 
 def test_wczytaj_dane_poprawny_plik(tmp_path):
     plik = tmp_path / "dane.csv"
@@ -74,5 +72,5 @@ def test_wczytaj_dane_poprawny_plik(tmp_path):
     # Sprawdzanie liczby wierszy i kolumn
     assert wynik.shape == (1, 6)
 
-    # Sprawdzanie konkretnej wartości w pierwszym rekordzie 
+    # Sprawdzanie konkretnej wartości w pierwszym rekordzie
     assert wynik.iloc[0]["produkt"] == "Mysz"

@@ -5,6 +5,7 @@ from pathlib import Path
 KATALOG_PROJEKTU = Path(__file__).resolve().parent
 KATALOG_LOGOW = KATALOG_PROJEKTU / "logs"
 
+
 def konfiguruj_logger():
     """Konfiguracja głównego loggera aplikacji"""
 
@@ -16,13 +17,10 @@ def konfiguruj_logger():
     # plik = logging.FileHandler(KATALOG_LOGOW / "app.log", encoding="utf-8")
     plik = RotatingFileHandler(
         KATALOG_LOGOW / "app.log",
-
         # rozmiar uruchamiający roptację (w bajtach)
         maxBytes=1024 * 1024,
-
         # maksymalna liczba plików archiwalnych
         backupCount=3,
-
         encoding="utf-8"
     )
     plik.setLevel(logging.DEBUG)
@@ -30,7 +28,6 @@ def konfiguruj_logger():
     logging.basicConfig(
         # Minimalny poziom rejestrowania komunikatów
         level=logging.DEBUG,
-
         # Format komunikatu
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
@@ -38,4 +35,5 @@ def konfiguruj_logger():
         handlers=[konsola, plik]
     )
 
-# print(konfiguruj_logger.__doc__)    
+
+# print(konfiguruj_logger.__doc__)
