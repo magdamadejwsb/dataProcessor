@@ -21,7 +21,7 @@ def konfiguruj_logger():
         maxBytes=1024 * 1024,
         # maksymalna liczba plików archiwalnych
         backupCount=3,
-        encoding="utf-8"
+        encoding="utf-8",
     )
     plik.setLevel(logging.DEBUG)
 
@@ -32,7 +32,7 @@ def konfiguruj_logger():
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
         # handler określa gdzie ma zostać przekazany komunikat
-        handlers=[konsola, plik]
+        handlers=[konsola, plik],
     )
 
 
