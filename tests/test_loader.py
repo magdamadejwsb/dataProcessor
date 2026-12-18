@@ -1,7 +1,7 @@
-import pytest
 import pandas as pd
+import pytest
 
-from loader import lista_plikow, wczytaj_dane, BladWczytywania
+from loader import BladWczytywania, lista_plikow, wczytaj_dane
 
 NAGLOWEK = (
     "id_transakcji,data,produkt,kategoria,ilosc,cena_jednostkowa\n"

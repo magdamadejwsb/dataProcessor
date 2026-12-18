@@ -1,10 +1,9 @@
 """Obliczanie statystyk sprzedaży na podstawie poprawnych danych."""
 
-from decimal import Decimal
 import logging
+from decimal import Decimal
 
 import pandas as pd
-
 
 logger = logging.getLogger(__name__)
 
