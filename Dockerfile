@@ -7,7 +7,7 @@ COPY pyproject.toml README.md ./
 
 COPY main.py loader.py validator.py analyzer.py exporter.py logger.py monitor.py ./
 
-RUN python -m pip inastall --no-cache-dir build
+RUN python -m pip install --no-cache-dir build
 RUN python -m build --wheel
 
 # URUCHAMIANIE APLIKACJI
