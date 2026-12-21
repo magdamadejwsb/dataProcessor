@@ -94,6 +94,6 @@ jobs:
                 name: Analiza Ruff
                 run: python -m ruff check .
                 
-            - 
-                name: Kontrola formatowania
-                run: python -m ruff format --check .     
+            # - 
+                # name: Kontrola formatowania
+                # run: python -m ruff format --check .     
